@@ -742,3 +742,26 @@ function tryOpenLetter() {
         document.getElementById("actual-letter").classList.add("show");
     }
 }
+
+
+function toggleSixMonthLetter() {
+    const letter = document.getElementById("sixMonthLetter");
+    const button = document.getElementById("sixMonthOpenButton");
+
+    if (!letter || !button) return;
+
+    const isOpening = letter.hidden;
+
+    letter.hidden = !isOpening;
+    button.setAttribute("aria-expanded", String(isOpening));
+
+    button.textContent = isOpening
+        ? "close your letter ♡"
+        : "open your letter ♡";
+
+    if (isOpening) {
+        letter.classList.remove("letter-unfold");
+        void letter.offsetWidth;
+        letter.classList.add("letter-unfold");
+    }
+}
